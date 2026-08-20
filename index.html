@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minimal Tasklist</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <main class="board">
+        <div class="brand-wrap">
+          <div class="brand-icon" aria-hidden="true">
+            <span class="brand-icon-inner"></span>
+          </div>
+          <h1 class="brand-title">Minimal <span>tasklist</span></h1>
+          <div class="brand-dots" aria-hidden="true">
+            <span class="dot light"></span>
+            <span class="dot dark"></span>
+            <span class="dot accent"></span>
+          </div>
+        </div>
+
+        <section class="panel-row">
+          <div class="timer-column">
+            <article class="card timer-card">
+              <div class="timer-box">
+                <span class="timer-text" id="timer-text">25:00</span>
+                <div class="timer-controls">
+                  <button class="pause-btn" id="pause-btn" aria-label="Duraklat">❚❚</button>
+                  <button class="play-btn" id="play-btn" aria-label="Başlat">▶</button>
+                </div>
+              </div>
+
+              <div class="timer-settings" aria-label="Çalışma ve mola ayarları">
+                <label>
+                  <span>ÇALIŞMA</span>
+                  <input id="work-minutes" type="text" value="25" maxlength="2" inputmode="numeric" />
+                </label>
+                <label>
+                  <span>MOLA</span>
+                  <input id="break-minutes" type="text" value="5" maxlength="2" inputmode="numeric" />
+                </label>
+              </div>
+
+              <div class="mini-progress" aria-label="İlerleme">
+                <span class="mini-progress-bar" id="mini-progress-bar"></span>
+              </div>
+            </article>
+
+            <section class="card do-card">
+              <div class="card-head narrow-head">
+                <span class="head-mark">:</span>
+                <h2>CHAT TO-DO</h2>
+              </div>
+
+              <form class="task-form" id="todo-form">
+                <input id="todo-input" type="text" maxlength="80" placeholder="Yeni görev ekle..." aria-label="Yeni chat görevi" />
+                <button type="submit">Ekle</button>
+              </form>
+
+              <ul class="checklist" id="todo-list"></ul>
+
+              <div class="task-progress alt-progress">
+                <div class="progress-meta">
+                  <span id="todo-progress-text">0 OF 0</span>
+                  <span id="todo-percent-text">0%</span>
+                </div>
+                <div class="progress-track">
+                  <span class="progress-fill" id="todo-progress-fill" style="width: 0%"></span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="task-column">
+            <article class="card task-card">
+              <div class="card-head">
+                <span class="head-mark">:</span>
+                <h2>TODAY TASKS</h2>
+              </div>
+
+              <form class="task-form" id="task-form">
+                <input id="task-input" type="text" maxlength="80" placeholder="Yeni görev ekle..." aria-label="Yeni görev" />
+                <button type="submit">Ekle</button>
+              </form>
+
+              <ul class="simple-list" id="today-tasks"></ul>
+
+              <div class="task-progress today-progress">
+                <div class="progress-meta">
+                  <span id="today-progress-text">0 OF 0</span>
+                  <span id="today-percent-text">0%</span>
+                </div>
+                <div class="progress-track">
+                  <span class="progress-fill" id="today-progress-fill" style="width: 0%"></span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
